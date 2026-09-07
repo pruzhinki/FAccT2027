@@ -1,0 +1,47 @@
+% Requires: \usepackage{booktabs,tabularx,array} and \usepackage[table]{xcolor}
+\begin{table*}[t]
+\centering
+% \caption{Experiment 2 attribute-level results for the Persona-based W and W+Pro methods. W$_1$ and Jensen--Shannon (JS) divergence compare empirical and predicted safe q-score distributions; Pearson compares paired empirical and predicted image q-scores; multiclass Brier evaluates matched respondent image-pair choices. Cells report means over ten sampling runs. Lower W$_1$, JS divergence, and Brier indicate better performance, whereas higher Pearson indicates better performance. Bold marks the better displayed value within each metric after rounding to three decimals; ties are jointly bold. JS divergence uses fixed 0--10 q-score histogram bins. The parenthetical $n$ is the number of respondents in the attribute level.}
+\label{tab:exp2_attribute_combined_alignment}
+\begingroup
+\fontsize{6.3}{7.1}\selectfont
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\cellcolor{blue!9}W-1} & \multicolumn{2}{c}{\cellcolor{magenta!7}JS} & \multicolumn{2}{c}{\cellcolor{green!8}Pearson} & \multicolumn{2}{c}{\cellcolor{orange!10}Brier} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Attribute & Level & W & W+Pro & W & W+Pro & W & W+Pro & W & W+Pro \\
+\midrule
+Country & Singapore (n=200) & 0.863 & \textbf{0.695} & 0.306 & \textbf{0.156} & 0.126 & \textbf{0.132} & \textbf{0.688} & 0.859 \\
+ & Chile (n=200) & 0.977 & \textbf{0.792} & 0.363 & \textbf{0.220} & \textbf{0.201} & 0.151 & \textbf{0.654} & 0.832 \\
+ & USA (n=200) & 0.877 & \textbf{0.625} & 0.324 & \textbf{0.134} & \textbf{0.274} & 0.193 & \textbf{0.650} & 0.792 \\
+ & Netherlands (n=200) & 0.851 & \textbf{0.666} & 0.294 & \textbf{0.164} & 0.114 & \textbf{0.159} & \textbf{0.652} & 0.799 \\
+ & Nigeria (n=200) & 0.802 & \textbf{0.590} & 0.291 & \textbf{0.134} & \textbf{0.131} & 0.041 & \textbf{0.720} & 0.918 \\
+\midrule
+\rowcolor{black!2} Gender & Male (n=498) & 0.290 & \textbf{0.234} & 0.125 & \textbf{0.048} & 0.354 & \textbf{0.365} & \textbf{0.663} & 0.809 \\
+\rowcolor{black!2}  & Female (n=502) & 0.391 & \textbf{0.357} & 0.159 & \textbf{0.062} & \textbf{0.404} & 0.294 & \textbf{0.682} & 0.871 \\
+\midrule
+Age group & 21-29 (n=200) & 0.831 & \textbf{0.588} & 0.287 & \textbf{0.128} & \textbf{0.317} & 0.267 & \textbf{0.620} & 0.778 \\
+ & 30-39 (n=204) & 0.878 & \textbf{0.676} & 0.317 & \textbf{0.160} & \textbf{0.252} & 0.219 & \textbf{0.669} & 0.854 \\
+ & 40-49 (n=180) & 0.834 & \textbf{0.618} & 0.293 & \textbf{0.117} & 0.132 & \textbf{0.179} & \textbf{0.681} & 0.820 \\
+ & Above 50 (n=416) & 0.445 & \textbf{0.340} & 0.177 & \textbf{0.059} & 0.209 & \textbf{0.247} & \textbf{0.696} & 0.872 \\
+\midrule
+\rowcolor{black!2} Education & Secondary or below (n=220) & 0.775 & \textbf{0.591} & 0.278 & \textbf{0.123} & \textbf{0.201} & 0.073 & \textbf{0.679} & 0.883 \\
+\rowcolor{black!2}  & College/\allowbreak Vocational (n=229) & 0.834 & \textbf{0.666} & 0.316 & \textbf{0.151} & 0.156 & \textbf{0.227} & \textbf{0.690} & 0.821 \\
+\rowcolor{black!2}  & Bachelor (n=380) & 0.436 & \textbf{0.350} & 0.172 & \textbf{0.078} & \textbf{0.373} & 0.304 & \textbf{0.674} & 0.851 \\
+\rowcolor{black!2}  & Graduate degree (n=160) & 0.995 & \textbf{0.735} & 0.353 & \textbf{0.172} & 0.100 & \textbf{0.177} & \textbf{0.635} & 0.786 \\
+\midrule
+Household size & 1 (n=139) & 1.033 & \textbf{0.781} & 0.415 & \textbf{0.196} & 0.104 & \textbf{0.116} & \textbf{0.689} & 0.903 \\
+ & 2 (n=196) & 0.897 & \textbf{0.702} & 0.306 & \textbf{0.163} & \textbf{0.311} & 0.247 & \textbf{0.673} & 0.822 \\
+ & 3 (n=210) & 0.752 & \textbf{0.584} & 0.282 & \textbf{0.153} & \textbf{0.190} & 0.106 & \textbf{0.676} & 0.854 \\
+ & 4 (n=255) & 0.703 & \textbf{0.548} & 0.234 & \textbf{0.130} & \textbf{0.305} & 0.298 & \textbf{0.649} & 0.786 \\
+ & 5+ (n=200) & 0.854 & \textbf{0.673} & 0.305 & \textbf{0.132} & 0.086 & \textbf{0.124} & \textbf{0.688} & 0.868 \\
+\midrule
+\rowcolor{black!2} Income group within country & low (n=271) & 0.559 & \textbf{0.414} & 0.200 & \textbf{0.082} & 0.144 & \textbf{0.157} & \textbf{0.697} & 0.882 \\
+\rowcolor{black!2}  & mid (n=368) & 0.486 & \textbf{0.387} & 0.188 & \textbf{0.080} & \textbf{0.391} & 0.350 & \textbf{0.666} & 0.842 \\
+\rowcolor{black!2}  & high (n=322) & 0.653 & \textbf{0.541} & 0.235 & \textbf{0.117} & \textbf{0.333} & 0.320 & \textbf{0.660} & 0.806 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table*}

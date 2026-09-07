@@ -1,0 +1,101 @@
+\documentclass[manuscript,screen,review,anonymous]{acmart}
+
+% ============================================================
+% FAccT 2027 anonymous review template
+% Official guidance: single-column ACM manuscript format.
+% Keep the anonymous option for submission.
+% ============================================================
+
+% ---------- Useful packages ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+% \usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{siunitx}
+
+% ---------- Graphics paths ----------
+\graphicspath{{figures/}{figures/exp1/}{figures/exp2/}}
+
+% ---------- Optional anonymous-review cleanup ----------
+% FAccT allows copyright/bottom-page information to be removed
+% for the initial submission. Uncomment if desired.
+% \settopmatter{printacmref=false}
+% \renewcommand\footnotetextcopyrightpermission[1]{}
+
+% ---------- Anonymous author ----------
+% Do NOT add real names, affiliations, acknowledgements, funding,
+% identifying repositories, or identifying URLs in the review version.
+\author{Anonymous Author(s)}
+
+% ---------- Paper metadata ----------
+\title{[Working Title]}
+
+% Optional ACM metadata. Add only if useful for your submission.
+% \keywords{large language models, social simulation, synthetic respondents,
+% survey simulation, demographic heterogeneity, fairness}
+
+\begin{document}
+
+\begin{abstract}
+% TODO (authors): Write the abstract yourselves.
+% Suggested content checklist:
+% 1. Problem: LLMs as synthetic survey respondents / social simulators.
+% 2. Gap: aggregate similarity does not necessarily imply individual or subgroup fidelity.
+% 3. Design: two experiments / domains, persona vs no-persona, non-LLM baselines, multiple models.
+% 4. Main findings.
+% 5. FAccT relevance: demographic distortion / amplification / attenuation / reversal.
+\end{abstract}
+
+\maketitle
+
+% ============================================================
+% MAIN PAPER — up to 14 pages at initial submission
+% (figures and tables included; references excluded)
+% ============================================================
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_research_questions}
+\input{sections/04_data_and_experimental_design}
+\input{sections/05_experiment1_individual_fidelity}
+\input{sections/06_experiment2_subgroup_fidelity}
+\input{sections/07_cross_model_robustness}
+\input{sections/08_discussion}
+\input{sections/09_limitations}
+\input{sections/10_conclusion}
+
+% ============================================================
+% ENDMATTER
+% FAccT 2027 requires a Generative AI Usage Statement.
+% Ethical Considerations should also be included at submission time.
+% Do NOT include identifying Author Contributions, Acknowledgements,
+% Competing Interests, or identifying Positionality Statements
+% in the anonymous submission.
+% ============================================================
+
+\input{sections/11_endmatter}
+
+% ============================================================
+% REFERENCES — unlimited pages for archival submissions
+% ============================================================
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+% ============================================================
+% APPENDIX — does not count toward the page limit; may be any length.
+% Must remain in the SAME PDF. Main paper must be self-contained.
+% ============================================================
+
+\appendix
+\input{appendix/A_prompts}
+\input{appendix/B_full_exp1_results}
+\input{appendix/C_full_exp2_results}
+\input{appendix/D_robustness_and_sensitivity}
+\input{appendix/E_reproducibility_details}
+
+\end{document}

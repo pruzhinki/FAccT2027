@@ -1,0 +1,36 @@
+
+
+\begin{table*}[!htbp]
+\centering
+% \caption{Overall comparison of aggregate and individual-level performance in Experiments 1 and 2. Lower $W_1$, JS divergence, and Brier score indicate better performance; higher Pearson correlation is better. Bold denotes the best displayed value within each experiment, with displayed ties jointly bolded. Experiment 1 correlation is calculated across questions and Experiment 2 correlation across images. The Brier score pools valid respondent--question records in Experiment 1 and respondent--image-pair decisions in Experiment 2. Question marginal and MLR denote models trained on ZA6631 and frozen before evaluation on ZA7946.}
+\label{tab:overall_alignment_experiments1_2}
+\begingroup
+\fontsize{6.0}{7.0}\selectfont
+\setlength{\tabcolsep}{1.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Population level} & \multicolumn{1}{c}{Question/Image level} & \multicolumn{1}{c}{Respondent level} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
+Experiment & Method & $W_1$ $\downarrow$ & JS $\downarrow$ & Pearson $\uparrow$ & Brier $\downarrow$ \\
+\midrule
+Experiment 1
+ & Question marginal & 0.302 & 0.046 & 0.976 & 0.596 \\
+ & MLR & 0.280 & 0.044 & 0.971 & 0.588 \\
+ & (W) No Persona & 0.286 & 0.045 & 0.943 & 0.579 \\
+ & (W) Persona & 0.256 & 0.040 & 0.929 & 0.587 \\
+ & (W+Pro) No Persona & 0.192 & 0.028 & 0.967 & \textbf{0.551} \\
+ & (W+Pro) Persona & \textbf{0.155} & \textbf{0.018} & \textbf{0.978} & 0.571 \\
+\midrule
+Experiment 2
+ & ViT-PP2 & 1.302 & 0.334 & 0.354 & -- \\
+ & (W) No Persona & 0.357 & 0.167 & 0.516 & \textbf{0.660} \\
+ & (W) Persona & 0.303 & 0.133 & \textbf{0.537} & 0.673 \\
+ & (W+Pro) No Persona & 0.315 & \textbf{0.053} & 0.522 & 0.846 \\
+ & (W+Pro) Persona & \textbf{0.294} & \textbf{0.053} & 0.525 & 0.840 \\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\par\smallskip
+\end{table*}
