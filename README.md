@@ -45,3 +45,18 @@ The merged version of this starter also contains the project's reusable experime
 
 The asset files are intentionally **not automatically included** in the manuscript. This prevents accidental page-limit overflow and avoids treating an older result version as final. Uncomment/add each `\\input{...}` or `\\includegraphics{...}` only after selecting the final FAccT main-paper results.
 
+## Results-section logic
+
+The main results are organized by analytical level rather than assigning one
+fidelity concept to each experiment:
+
+- `sections/05_population_and_individual_fidelity.tex` compares population-,
+  question/image-, and respondent-level fidelity across both experiments.
+- `sections/06_heterogeneity_fidelity.tex` presents W1-based Overall
+  Heterogeneity Ratio (OHR) and support-aware Demographic Heterogeneity Ratio
+  (DHR) evidence.
+- `sections/07_robustness_and_boundary_conditions.tex` contains cross-model,
+  metric, support, filtering, and stochastic-run checks.
+
+Variance Preservation Ratio (VPR) is a robustness metric, not an alternative
+name for OHR. No result asset is included automatically by this restructuring.

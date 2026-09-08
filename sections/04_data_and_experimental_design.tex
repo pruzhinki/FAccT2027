@@ -38,17 +38,34 @@
 
 \subsection{Evaluation Metrics}
 % TODO:
-% Individual-level fidelity:
-% - ordinal/distance-aware metrics
-% - distributional metrics
-% - correlations where appropriate
-% - proper scoring metrics where applicable
+% Organize metrics by analytical level rather than by experiment:
 %
-% Subgroup fidelity:
-% - centered subgroup effects
-% - heterogeneity ratio
-% - association / coding-invariant measure
-% - amplification / attenuation / reversal definitions
+% Population-level fidelity:
+% - Wasserstein-1 distance and Jensen--Shannon divergence.
+%
+% Question/image-level fidelity:
+% - Pearson and Spearman association where appropriate.
+%
+% Respondent-level predictive fidelity:
+% - Brier score and log loss on valid matched decisions.
+%
+% Overall heterogeneity fidelity:
+% - H_overall: mean pairwise absolute/W1 distance among matched respondents
+%   within each question/image.
+% - OHR = H_overall_Mistral / H_overall_Human.
+%
+% Demographic heterogeneity fidelity:
+% - H_demo: respondent-count-weighted pairwise W1 between subgroup response
+%   distributions.
+% - DHR = H_demo_Mistral / H_demo_Human.
+% - centered subgroup effects for direction and reversal.
+%
+% Robustness metric:
+% - VPR = Var_Mistral / Var_Human; do not call this OHR or DHR.
+%
+% Define ratio=1 as preservation, ratio<1 as attenuation, and ratio>1 as
+% amplification. Explain that OHR and DHR share a W1-family framework but
+% measure different levels and must not be directly subtracted.
 %
 % Put every equation needed to interpret the main results here,
 % rather than only in the appendix.
@@ -59,4 +76,6 @@
 % - confidence intervals / bootstrap procedure
 % - multiple runs
 % - paired vs unpaired comparisons
+% - matched respondent support and zero-denominator handling
+% - Experiment 2 image-support thresholds and common-image construction
 % - multiple-comparison handling if used

@@ -8,7 +8,7 @@ This FAccT 2027 Prism starter contains the reusable tables and visual assets fou
 - `figures/exp1/exp1_subgroups_a.pdf`
 - `figures/exp1/exp1_subgroups_c.pdf`
 
-Suggested manuscript location: `sections/05_experiment1_individual_fidelity.tex` or the Experiment 1 appendix, depending on which figures support the central claims.
+Suggested manuscript location: `sections/05_population_and_individual_fidelity.tex`, `sections/06_heterogeneity_fidelity.tex`, or the Experiment 1 appendix, depending on the analytical level represented by each figure.
 
 ## Figures — Experiment 2
 
@@ -16,7 +16,29 @@ Suggested manuscript location: `sections/05_experiment1_individual_fidelity.tex`
 - `figures/exp2/exp2_subgroups_a.pdf`
 - `figures/exp2/exp2_subgroups_c.pdf`
 
-Suggested manuscript location: `sections/06_experiment2_subgroup_fidelity.tex` or the Experiment 2 appendix.
+Suggested manuscript location: `sections/05_population_and_individual_fidelity.tex`, `sections/06_heterogeneity_fidelity.tex`, or the Experiment 2 appendix, depending on the analytical level represented by each figure.
+
+## W1-based overall heterogeneity assets
+
+Primary OHR assets generated from the matched Human--Mistral matrices:
+
+- `tables/exp1+exp2/table_cross_experiment_ohr.tex`
+- `tables/exp1+exp2/table_cross_experiment_ohr.csv`
+- `figures/exp1/figure_exp1_human_vs_mistral_w1_heterogeneity.pdf`
+- `figures/exp1/figure_exp1_ohr.pdf`
+- `figures/exp1/figure_exp1_condition_ohr.pdf`
+- `figures/exp2/figure_exp2_human_vs_mistral_w1_heterogeneity.pdf`
+- `figures/exp2/figure_exp2_ohr.pdf`
+- `figures/exp2/figure_exp2_condition_ohr.pdf`
+
+Suggested main-paper location: the compact cross-experiment OHR table, or one
+decision-relevant OHR figure, in `sections/06_heterogeneity_fidelity.tex`.
+Item-level and condition-level diagnostics should normally move to the relevant
+experiment appendix.
+
+The older Human-vs-Mistral variance figures and cross-experiment HPR table are
+variance-based assets. Refer to that metric as Variance Preservation Ratio
+(VPR) in new text and place it in `appendix/D_robustness_and_sensitivity.tex`.
 
 ## Editable LaTeX tables
 
