@@ -1,0 +1,5 @@
+Condition,Experiment 1 HPR,Experiment 2 HPR,Experiment 1 runs,Experiment 2 runs,Summary statistic
+W Persona,0.0246045072590859,0.134858134447983,10,10,mean across run-level median item HPR
+W No Persona,0.0018578632972713,0.0891222780563198,3,10,mean across run-level median item HPR
+W+Pro Persona,0.0996822755383134,0.5303605781207871,10,10,mean across run-level median item HPR
+W+Pro No Persona,0.0560014358134598,0.5586875280166292,3,10,mean across run-level median item HPR

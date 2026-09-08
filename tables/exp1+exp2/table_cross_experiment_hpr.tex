@@ -1,0 +1,18 @@
+\begin{table}[t]
+  \caption{Cross-experiment preservation of between-respondent heterogeneity in Mistral simulations.}
+  \label{tab:cross_experiment_hpr}
+  \centering
+  \small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Condition & Experiment 1 HPR & Experiment 2 HPR \\
+    \midrule
+    W Persona & 0.025 & 0.135 \\
+    W No Persona & 0.002 & 0.089 \\
+    W+Pro Persona & \textbf{0.100} & 0.530 \\
+    W+Pro No Persona & 0.056 & \textbf{0.559} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2pt}
+  \parbox{\linewidth}{\footnotesize \textit{Note.} HPR $= \operatorname{Var}_{\mathrm{Mistral}}/\operatorname{Var}_{\mathrm{Human}}$. HPR $=1$ indicates full preservation of Human between-respondent variance; HPR $<1$ indicates heterogeneity attenuation. Values are means across stochastic runs of each run's median item-level HPR. Items are survey questions in Experiment~1 and scene images in Experiment~2. HPR is our normalized adaptation, not a metric named in the Silicon Philosophers paper.}
+\end{table}
