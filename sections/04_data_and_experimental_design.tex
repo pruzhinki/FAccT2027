@@ -1,81 +1,102 @@
-\section{Data and Experimental Design}
+\section{Survey Datasets and Experimental Design}
 \label{sec:methods}
 
-\subsection{Datasets and Survey Items}
-% TODO:
-% - Experiment 1 dataset, sample, survey items, response scales.
-% - Experiment 2 dataset, cities/countries, SPECS indicators, sample.
-% - Inclusion/exclusion rules.
-% - Handle potentially identifying dataset/project descriptions carefully
-%   if they could reveal authorship.
+We evaluate one social-simulation framework in two complementary settings for
+measuring perceived safety in urban area. Experiment~1 uses ordinal self-reports about familiar
+everyday contexts, whereas Experiment~2 uses pairwise judgments of concrete urban
+images. Two experiments both synthersize perceived safety in urban area while
+changing the evidence from which the judgment is formed. This cross-setting design
+tests whether similar strengths or failure modes appear when synthetic respondents
+reason from a short textual context or from visible features of a street scene. However it is
+not a direct text-versus-vision benchmark: the response spaces and data-generating
+processes differ, so absolute performance is not compared across experiments.
 
-\subsection{LLM Models and Inference Configuration}
-% TODO:
-% - Model names/versions.
-% - Reasoning/thinking mode settings.
-% - Backend/tokenizer.
-% - Sampling parameters.
-% - Number of runs.
-% - Output schema and parser.
-% - Reproducibility details; put long configuration tables in Appendix E.
+\subsection{Two Safety-Perception Surveys Datasets}
 
-\subsection{Simulation Conditions}
-% TODO:
-% Define consistently:
-% - W Persona
-% - W No Persona
-% - W+Pro Persona
-% - W+Pro No Persona
-%
-% Make explicit which outputs are respondent-matched.
-% Avoid mixing generic response pools with respondent-level comparisons.
+\subsubsection{Traditional Survey}
 
-\subsection{Non-LLM Baselines}
-% TODO:
-% - Question-only
-% - Social-only / demographic model
-% Explain training/test design, feature construction, and why each is informative.
+ZA7946, \emph{Perception of Crime in Germany 2020} \cite{} provides a traditional survey in which respondents report safety
+from their own everyday experience rather than evaluate a presented environmental
+stimulus. The task is consequently context-rich but stimulus-light: the setting is
+named in text, while the respondent's background and interpretation supply the rest
+of the context.
 
-\subsection{Evaluation Metrics}
-% TODO:
-% Organize metrics by analytical level rather than by experiment:
-%
-% Population-level fidelity:
-% - Wasserstein-1 distance and Jensen--Shannon divergence.
-%
-% Question/image-level fidelity:
-% - Pearson and Spearman association where appropriate.
-%
-% Respondent-level predictive fidelity:
-% - Brier score and log loss on valid matched decisions.
-%
-% Overall heterogeneity fidelity:
-% - H_overall: mean pairwise absolute/W1 distance among matched respondents
-%   within each question/image.
-% - OHR = H_overall_Mistral / H_overall_Human.
-%
-% Demographic heterogeneity fidelity:
-% - H_demo: respondent-count-weighted pairwise W1 between subgroup response
-%   distributions.
-% - DHR = H_demo_Mistral / H_demo_Human.
-% - centered subgroup effects for direction and reversal.
-%
-% Robustness metric:
-% - VPR = Var_Mistral / Var_Human; do not call this OHR or DHR.
-%
-% Define ratio=1 as preservation, ratio<1 as attenuation, and ratio>1 as
-% amplification. Explain that OHR and DHR share a W1-family framework but
-% measure different levels and must not be directly subtracted.
-%
-% Put every equation needed to interpret the main results here,
-% rather than only in the appendix.
+The ZA7946 survey contains 3,023 respondents. The experiment retains ten items from \texttt{Q07a\_1}--\texttt{Q07e\_2}. The
+items cross five settings---home, neighborhood or city district, public places,
+stations or public-transport stops, and public transport---with daytime and
+nighttime conditions. All use the same ordered scale: 1 is ``very safe,'' 2
+``fairly safe,'' 3 ``fairly unsafe,'' and 4 ``very unsafe.'' Codes 98 (``don't know'') and 99
+(``no answer'') are treated as missing. This leaves 28,246 valid respondent--item records
+out of 30,230 (93.44\%), with item-level sample sizes from 2,399 to 3,020. 
 
-\subsection{Statistical Uncertainty and Repeated Runs}
-% TODO:
-% - unit of analysis
-% - confidence intervals / bootstrap procedure
-% - multiple runs
-% - paired vs unpaired comparisons
-% - matched respondent support and zero-denominator handling
-% - Experiment 2 image-support thresholds and common-image construction
-% - multiple-comparison handling if used
+
+\subsubsection{Street View Image Survey}
+
+We use the Street Perception Evaluation Considering Socioeconomics (SPECS) dataset from \cite{}. 
+The dataset is a urban street view based survey contains 1,000 respondants, 200 each from Singapore, Chile,
+the United States, the Netherlands, and Nigeria. The image set contains 400 daytime street-view scenes:
+80 each from Singapore, Santiago, San Francisco, Amsterdam, and Abuja. 
+
+The survey covers \emph{safe} among 9 other indicators. For \emph{safe}, each participant evaluated five random, non-repeated image pairs and
+selected the left image, the right image, or ``both are the same to me.'' Eventually this survey contains 5,000 decisions from human in total, with no missing choice fields. 
+
+
+\subsection{Persona Conditioning}
+
+Persona conditioning is the first design factor. It checks whether conditioning on observed respondent characteristics changes synthetic
+responses beyond the model's default response to the task itself.
+Each Respondent has its own identifiers which are used only to preserve alignment between Human
+records and synthetic outputs.
+In the Persona condition, the model receives a structured profile constructed from demographic, socioeconomic, and
+geographic attributes observed in the source survey. 
+In the No Persona condition, the same survey item or image-pair assignment is
+retained, but respondent-specific structured profile are withheld. 
+
+The two experiments use the dataset-specific attribute sets: 
+For experiment 1, we use eight attributes of respondants available from survey: age group, gender, education, employment status, perceived financial
+situation, household size, federal state, and municipality size or urbanicity.
+For experiment 2, we use six attributes of respondants from this survey: gender,
+age group, nationality, education, country-specific annual household income and household size. 
+
+\subsection{Prompting Strategies}
+
+The second design factor checks how the model interpret available task evidence
+into response. We compare a direct probabilistic strategy (W) with a
+prose-mediated probabilistic strategy (W+Pro). Both are applied under Persona and
+No Persona conditioning. These two prompting strategies return
+distributions over the Human response options. We are also aware that directly ask model to make a choice is possible but often lead to mass point effect and therefore we only focus on the
+two distributional options.
+
+\subsubsection{Direct probabilistic responses (W)}
+
+Broad demographic and socioeconomic attributes do not uniquely determine a person's
+survey response. Many people can share the same recorded profile while choosing
+different answers. W therefore represents uncertainty over plausible responses
+rather than forcing one categorical prediction. The model assigns probability mass
+to the four ordered safety categories in Experiment~1, or to \texttt{left},
+\texttt{right}, and \texttt{equal} in Experiment~2. 
+
+Operationally, Experiment~1 asks for probability distributions over the four
+response categories for the ten safety items. Experiment~2 applies the same idea to
+one ordered image pair at a time and asks for probabilities over the three pairwise
+outcomes. 
+
+\subsubsection{Prose-mediated probabilistic responses (W+Pro)}
+
+W+Pro inserts an intermediate natural-language representation step before generating final probabilities.
+The purpose is to test whether first constructing a coherent account of how the
+simulated respondent experiences the relevant setting changes the final response,
+rather than mapping the available evidence directly to probability weights. 
+
+In Experiment~1, the first request produces an approximately 200-word reflection on
+safety across the ten everyday contexts. A second, text-only request receives that
+reflection and the survey items, then returns ten probability distributions. In
+Experiment~2, the first request sees the two images and produces an approximately
+200-word first-person comparison for the target indicator. The second request
+receives the reflection and question, but not the images, and returns probabilities
+over \texttt{left}, \texttt{right}, and \texttt{equal}. Under Persona conditioning,
+respondent attributes are supplied during the reflection stage; under No Persona
+conditioning, they are omitted. In both experiments, the second-stage scorer does
+not receive the original Persona. The final W+Pro response therefore depends on what
+the intermediate representation retains.
+
